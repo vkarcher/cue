@@ -13,15 +13,15 @@ enum TelevisionError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .notPaired: String(localized: "Television not paired")
-        case .notFound(let name): String(localized: "\(name) not found on the network")
-        case .notResponding: String(localized: "The television is not responding")
-        case .refused(let reason): reason ?? String(localized: "Command refused")
-        case .pairingRefused(let reason): reason ?? String(localized: "Pairing refused")
-        case .pairingManifestMissing: String(localized: "Pairing manifest missing")
-        case .invalidAddress(let host): String(localized: "Invalid address: \(host)")
-        case .navigationUnavailable: String(localized: "Navigation socket unavailable")
-        case .connectionClosed: String(localized: "Connection closed")
+        case .notPaired: String(localized: "Television not paired", bundle: .module)
+        case .notFound(let name): String(localized: "\(name) not found on the network", bundle: .module)
+        case .notResponding: String(localized: "The television is not responding", bundle: .module)
+        case .refused(let reason): reason ?? String(localized: "Command refused", bundle: .module)
+        case .pairingRefused(let reason): reason ?? String(localized: "Pairing refused", bundle: .module)
+        case .pairingManifestMissing: String(localized: "Pairing manifest missing", bundle: .module)
+        case .invalidAddress(let host): String(localized: "Invalid address: \(host)", bundle: .module)
+        case .navigationUnavailable: String(localized: "Navigation socket unavailable", bundle: .module)
+        case .connectionClosed: String(localized: "Connection closed", bundle: .module)
         }
     }
 
@@ -31,7 +31,7 @@ enum TelevisionError: LocalizedError, Equatable {
     }
 }
 
-enum RemoteButton: String, CaseIterable {
+public enum RemoteButton: String, CaseIterable, Sendable {
     case up = "UP", down = "DOWN", left = "LEFT", right = "RIGHT", enter = "ENTER", back = "BACK", home = "HOME"
     case play = "PLAY", pause = "PAUSE"
 }

@@ -1,4 +1,5 @@
 import Foundation
+@testable import GameNetworkService
 import Testing
 
 @Suite("Session state and AirDrop setting")

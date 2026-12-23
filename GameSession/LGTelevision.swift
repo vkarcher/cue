@@ -49,7 +49,7 @@ enum LGTelevision {
     fileprivate static func register(host: String, clientKey: String?) async throws
         -> (session: URLSession, socket: URLSessionWebSocketTask, clientKey: String) {
         guard let url = URL(string: "wss://\(host):3001") else { throw TelevisionError.invalidAddress(host) }
-        guard let manifest = Bundle.main.url(forResource: "lg_registration", withExtension: "json") else {
+        guard let manifest = Bundle.module.url(forResource: "lg_registration", withExtension: "json") else {
             throw TelevisionError.pairingManifestMissing
         }
         let message = try SSAP.registrationMessage(manifest: try Data(contentsOf: manifest), clientKey: clientKey)

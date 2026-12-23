@@ -8,6 +8,11 @@
 
 /* Begin PBXBuildFile section */
 		C0E100000000000000000004 /* CueNetworkService in Embed Network Service */ = {isa = PBXBuildFile; fileRef = C0E100000000000000000005 /* CueNetworkService */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+		C0E100000000000000000030 /* GameSession in Frameworks */ = {isa = PBXBuildFile; productRef = C0E100000000000000000040 /* GameSession */; };
+		C0E100000000000000000031 /* GameNetworkService in Frameworks */ = {isa = PBXBuildFile; productRef = C0E100000000000000000041 /* GameNetworkService */; };
+		C0E100000000000000000032 /* GameNetworkService in Frameworks */ = {isa = PBXBuildFile; productRef = C0E100000000000000000042 /* GameNetworkService */; };
+		C0E100000000000000000033 /* GameSession in Frameworks */ = {isa = PBXBuildFile; productRef = C0E100000000000000000043 /* GameSession */; };
+		C0E100000000000000000034 /* GameNetworkService in Frameworks */ = {isa = PBXBuildFile; productRef = C0E100000000000000000044 /* GameNetworkService */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -81,11 +86,6 @@
 			path = Cue;
 			sourceTree = "<group>";
 		};
-		C0E10000000000000000000F /* Shared */ = {
-			isa = PBXFileSystemSynchronizedRootGroup;
-			path = Shared;
-			sourceTree = "<group>";
-		};
 		C0E100000000000000000010 /* CueNetworkService */ = {
 			isa = PBXFileSystemSynchronizedRootGroup;
 			path = CueNetworkService;
@@ -103,6 +103,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0E100000000000000000030 /* GameSession in Frameworks */,
+				C0E100000000000000000031 /* GameNetworkService in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -110,6 +112,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0E100000000000000000032 /* GameNetworkService in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -117,6 +120,8 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				C0E100000000000000000033 /* GameSession in Frameworks */,
+				C0E100000000000000000034 /* GameNetworkService in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -128,7 +133,6 @@
 			children = (
 				C0E10000000000000000000E /* Cue */,
 				C0E100000000000000000010 /* CueNetworkService */,
-				C0E10000000000000000000F /* Shared */,
 				C0E100000000000000000011 /* CueTests */,
 				C0E100000000000000000016 /* Products */,
 			);
@@ -159,11 +163,11 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				C0E10000000000000000000F /* Shared */,
 				C0E100000000000000000010 /* CueNetworkService */,
 			);
 			name = CueNetworkService;
 			packageProductDependencies = (
+				C0E100000000000000000042 /* GameNetworkService */,
 			);
 			productName = CueNetworkService;
 			productReference = C0E100000000000000000005 /* CueNetworkService */;
@@ -186,10 +190,11 @@
 			);
 			fileSystemSynchronizedGroups = (
 				C0E10000000000000000000E /* Cue */,
-				C0E10000000000000000000F /* Shared */,
 			);
 			name = Cue;
 			packageProductDependencies = (
+				C0E100000000000000000040 /* GameSession */,
+				C0E100000000000000000041 /* GameNetworkService */,
 			);
 			productName = Cue;
 			productReference = C0E10000000000000000000A /* Cue.app */;
@@ -208,11 +213,12 @@
 			dependencies = (
 			);
 			fileSystemSynchronizedGroups = (
-				C0E10000000000000000000F /* Shared */,
 				C0E100000000000000000011 /* CueTests */,
 			);
 			name = CueTests;
 			packageProductDependencies = (
+				C0E100000000000000000043 /* GameSession */,
+				C0E100000000000000000044 /* GameNetworkService */,
 			);
 			productName = CueTests;
 			productReference = C0E10000000000000000000B /* CueTests.xctest */;
@@ -249,6 +255,9 @@
 			);
 			mainGroup = C0E100000000000000000015;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				C0E100000000000000000050 /* XCLocalSwiftPackageReference "." */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = C0E100000000000000000016 /* Products */;
 			projectDirPath = "";
@@ -493,6 +502,36 @@
 			defaultConfigurationName = Release;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		C0E100000000000000000050 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		C0E100000000000000000040 /* GameSession */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GameSession;
+		};
+		C0E100000000000000000041 /* GameNetworkService */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GameNetworkService;
+		};
+		C0E100000000000000000042 /* GameNetworkService */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GameNetworkService;
+		};
+		C0E100000000000000000043 /* GameSession */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GameSession;
+		};
+		C0E100000000000000000044 /* GameNetworkService */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = GameNetworkService;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = C0E100000000000000000007 /* Project object */;
 }

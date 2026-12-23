@@ -1,4 +1,5 @@
 import CoreGraphics
+@testable import GameSession
 import Testing
 
 @Suite("Touchpad swipes")

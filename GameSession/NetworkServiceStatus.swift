@@ -1,46 +1,54 @@
 import CryptoKit
 import Foundation
+import GameNetworkService
 import Observation
 import ServiceManagement
 
 /// The root daemon that tunes the network during a GeForce NOW session, as the app sees it.
 @Observable @MainActor
-final class NetworkServiceStatus {
-    enum Installation { case notInstalled, awaitingApproval, installed }
+public final class NetworkServiceStatus {
+    public enum Installation { case notInstalled, awaitingApproval, installed }
 
-    var installation = Installation.notInstalled
-    var isEnabled = true
-    var isSessionActive = false
-    var opensAtLogin = SMAppService.mainApp.status == .enabled
-    var daemonLog = ""
-    var lastError: String?
+    public private(set) var installation = Installation.notInstalled
+    public private(set) var isEnabled = true
+    public private(set) var isSessionActive = false
+    public private(set) var opensAtLogin = SMAppService.mainApp.status == .enabled
+    public private(set) var daemonLog = ""
+    public private(set) var lastError: String?
 
     /// The daemon ships inside the app; macOS asks once to allow it in System Settings.
-    private let daemon = SMAppService.daemon(plistName: "com.vkarcher.cue.network-service.plist")
+    private let daemon: SMAppService
+    private let daemonExecutable: String
+    private let paths: ServicePaths
+    private var reload: Task<Void, Never>?
     private static let registeredDigestKey = "serviceBinaryDigest"
 
-    init() {
+    /// `plistName` and `daemonExecutable` name what the calling app embeds.
+    public init(plistName: String, daemonExecutable: String, paths: ServicePaths) {
+        daemon = SMAppService.daemon(plistName: plistName)
+        self.daemonExecutable = daemonExecutable
+        self.paths = paths
         refresh()
-        Task { await reloadIfUpdated() }
+        reload = Task { [weak self] in await self?.reloadIfUpdated() }
     }
 
-    var isInstalled: Bool { installation == .installed }
+    public var isInstalled: Bool { installation == .installed }
 
-    var summary: String {
+    public var summary: String {
         switch installation {
-        case .notInstalled: String(localized: "Service not installed")
-        case .awaitingApproval: String(localized: "Waiting for approval")
-        case .installed where isSessionActive: isEnabled ? String(localized: "In game") : String(localized: "Restoring…")
-        case .installed: isEnabled ? String(localized: "Waiting for GeForce NOW") : String(localized: "Paused")
+        case .notInstalled: String(localized: "Service not installed", bundle: .module)
+        case .awaitingApproval: String(localized: "Waiting for approval", bundle: .module)
+        case .installed where isSessionActive: isEnabled ? String(localized: "In game", bundle: .module) : String(localized: "Restoring…", bundle: .module)
+        case .installed: isEnabled ? String(localized: "Waiting for GeForce NOW", bundle: .module) : String(localized: "Paused", bundle: .module)
         }
     }
 
     /// Cheap enough for the menu bar to poll. Values are assigned only when they change,
     /// since every assignment redraws the observers, the menu bar image included.
-    func refresh() {
+    public func refresh() {
         let files = FileManager.default
-        update(\.isEnabled, !files.fileExists(atPath: ServicePaths.pauseFlag.path))
-        update(\.isSessionActive, files.fileExists(atPath: ServicePaths.sessionState.path))
+        update(\.isEnabled, !files.fileExists(atPath: paths.pauseFlag.path))
+        update(\.isSessionActive, files.fileExists(atPath: paths.sessionState.path))
         switch daemon.status {
         case .enabled: update(\.installation, .installed)
         case .requiresApproval: update(\.installation, .awaitingApproval)
@@ -48,11 +56,11 @@ final class NetworkServiceStatus {
         }
     }
 
-    func install() {
+    public func install() {
         do {
             try registerDaemon()
         } catch {
-            // The first registration fails until the user allows Cue in System Settings.
+            // The first registration fails until the user allows the app in System Settings.
             if daemon.status == .requiresApproval {
                 SMAppService.openSystemSettingsLoginItems()
             } else {
@@ -63,7 +71,10 @@ final class NetworkServiceStatus {
     }
 
     /// launchd stops the daemon, which restores AWDL and AirDrop first if a session is open.
-    func uninstall() async {
+    public func uninstall() async {
+        // A reload still retrying would register the daemon again afterwards.
+        reload?.cancel()
+        await reload?.value
         do {
             try await daemon.unregister()
             lastError = nil
@@ -73,12 +84,12 @@ final class NetworkServiceStatus {
         refresh()
     }
 
-    func setEnabled(_ enabled: Bool) {
+    public func setEnabled(_ enabled: Bool) {
         do {
             if enabled {
-                try FileManager.default.removeItem(at: ServicePaths.pauseFlag)
+                try FileManager.default.removeItem(at: paths.pauseFlag)
             } else {
-                try Data().write(to: ServicePaths.pauseFlag)
+                try Data().write(to: paths.pauseFlag)
             }
             lastError = nil
         } catch {
@@ -87,7 +98,7 @@ final class NetworkServiceStatus {
         refresh()
     }
 
-    func setOpensAtLogin(_ enabled: Bool) {
+    public func setOpensAtLogin(_ enabled: Bool) {
         do {
             if enabled { try SMAppService.mainApp.register() } else { try SMAppService.mainApp.unregister() }
         } catch {
@@ -97,8 +108,8 @@ final class NetworkServiceStatus {
     }
 
     /// Reads only the end of the log, which the daemon appends to forever.
-    func readLog() {
-        guard let handle = try? FileHandle(forReadingFrom: ServicePaths.log) else { return update(\.daemonLog, "") }
+    public func readLog() {
+        guard let handle = try? FileHandle(forReadingFrom: paths.log) else { return update(\.daemonLog, "") }
         defer { try? handle.close() }
         let size = (try? handle.seekToEnd()) ?? 0
         let offset = size > 16_384 ? size - 16_384 : 0
@@ -112,13 +123,13 @@ final class NetworkServiceStatus {
 
     private func registerDaemon() throws {
         try daemon.register()
-        UserDefaults.standard.set(Self.daemonDigest(), forKey: Self.registeredDigestKey)
+        UserDefaults.standard.set(daemonDigest(), forKey: Self.registeredDigestKey)
         lastError = nil
     }
 
-    /// launchd keeps running the previous daemon binary after Cue is updated, so the service is reloaded once.
+    /// launchd keeps running the previous daemon binary after the app is updated, so the service is reloaded once.
     private func reloadIfUpdated() async {
-        guard daemon.status == .enabled, let digest = Self.daemonDigest(),
+        guard daemon.status == .enabled, let digest = daemonDigest(),
               UserDefaults.standard.string(forKey: Self.registeredDigestKey) != digest else { return }
         do {
             try await daemon.unregister()
@@ -127,7 +138,7 @@ final class NetworkServiceStatus {
             return refresh()
         }
         // macOS refuses a registration right after an unregistration ("Operation not permitted") for a moment.
-        for attempt in 1...10 {
+        for attempt in 1...10 where !Task.isCancelled {
             do {
                 try registerDaemon()
                 break
@@ -139,8 +150,8 @@ final class NetworkServiceStatus {
         refresh()
     }
 
-    private static func daemonDigest() -> String? {
-        guard let url = Bundle.main.url(forAuxiliaryExecutable: "CueNetworkService"),
+    private func daemonDigest() -> String? {
+        guard let url = Bundle.main.url(forAuxiliaryExecutable: daemonExecutable),
               let binary = try? Data(contentsOf: url) else { return nil }
         return SHA256.hash(data: binary).map { String(format: "%02x", $0) }.joined()
     }

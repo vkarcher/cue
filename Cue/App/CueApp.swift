@@ -1,9 +1,12 @@
+import GameNetworkService
+import GameSession
 import SwiftUI
 
 @main
 struct CueApp: App {
     @NSApplicationDelegateAdaptor private var delegate: AppDelegate
-    @State private var status = NetworkServiceStatus()
+    @State private var status = NetworkServiceStatus(
+        plistName: "com.vkarcher.cue.network-service.plist", daemonExecutable: "CueNetworkService", paths: .cue)
     @State private var television = TelevisionControl()
 
     var body: some Scene {
@@ -21,8 +24,7 @@ struct CueApp: App {
             Image(nsImage: menuBarImage)
                 // The daemon evaluates every 5 seconds, so a 2 second refresh is enough to follow it.
                 .polling(every: .seconds(2)) { status.refresh() }
-                .task { await followGeForceNow(NSWorkspace.didLaunchApplicationNotification) { television.gameStarted() } }
-                .task { await followGeForceNow(NSWorkspace.didTerminateApplicationNotification) { await television.gameEnded() } }
+                .task { await television.followGeForceNow { status.isEnabled } }
         }
     }
 
@@ -49,18 +51,6 @@ struct CueApp: App {
         let image = renderer.nsImage ?? NSImage()
         image.isTemplate = true
         return image
-    }
-
-    /// Closing the GeForce NOW window quits its main process, so termination means the session is over.
-    private func followGeForceNow(_ event: Notification.Name, perform action: @escaping () async -> Void) async {
-        for await notification in NSWorkspace.shared.notificationCenter.notifications(named: event) {
-            let application = notification.userInfo?[NSWorkspace.applicationUserInfoKey] as? NSRunningApplication
-            guard application?.bundleIdentifier == "com.nvidia.gfnpc.mall", status.isEnabled else { continue }
-            television.record(event == NSWorkspace.didLaunchApplicationNotification
-                ? String(localized: "GeForce NOW started")
-                : String(localized: "GeForce NOW quit"))
-            await action()
-        }
     }
 }
 

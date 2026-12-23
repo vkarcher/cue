@@ -1,13 +1,15 @@
 import CoreGraphics
 
 /// Turns a touchpad drag into arrow presses, one every `step` points of travel; a click without travel is OK.
-struct SwipeTracker {
+public struct SwipeTracker {
     var step: CGFloat = 48
     private var consumed = CGSize.zero
     private var didMove = false
 
+    public init() {}
+
     /// The press for the drag's latest translation, if it travelled one more step along its dominant axis.
-    mutating func move(to translation: CGSize) -> RemoteButton? {
+    public mutating func move(to translation: CGSize) -> RemoteButton? {
         let dx = translation.width - consumed.width
         let dy = translation.height - consumed.height
         if abs(dx) >= step, abs(dx) > abs(dy) {
@@ -24,8 +26,11 @@ struct SwipeTracker {
     }
 
     /// OK for a click without travel; resets the tracker for the next drag.
-    mutating func end(at translation: CGSize) -> RemoteButton? {
-        defer { self = SwipeTracker(step: step) }
+    public mutating func end(at translation: CGSize) -> RemoteButton? {
+        defer {
+            consumed = .zero
+            didMove = false
+        }
         return !didMove && hypot(translation.width, translation.height) < 6 ? .enter : nil
     }
 }

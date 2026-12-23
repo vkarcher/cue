@@ -1,4 +1,5 @@
 import Foundation
+@testable import GameSession
 import Testing
 
 @Suite("SSAP messages")

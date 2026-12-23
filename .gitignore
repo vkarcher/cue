@@ -9,3 +9,5 @@ xcuserdata/
 *.cer
 *.mobileprovision
 .env*
+# Swift package builds.
+.build/

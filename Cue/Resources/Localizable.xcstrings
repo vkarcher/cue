@@ -1,26 +1,6 @@
 {
   "sourceLanguage": "en",
   "strings": {
-    "%@ not found on the network": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ introuvable sur le réseau"
-          }
-        }
-      }
-    },
-    "%@ not found on the network: is it on?": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "%@ introuvable sur le réseau : est-il allumé ?"
-          }
-        }
-      }
-    },
     "%@ · connecting…": {
       "localizations": {
         "fr": {
@@ -111,16 +91,6 @@
         }
       }
     },
-    "Attempt %lld: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Tentative %1$lld : %2$@"
-          }
-        }
-      }
-    },
     "Automatic activation": {
       "localizations": {
         "fr": {
@@ -141,16 +111,6 @@
         }
       }
     },
-    "Bonjour browsing failed: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Recherche Bonjour en échec : %@"
-          }
-        }
-      }
-    },
     "Choose your LG television, then accept the request shown on screen.": {
       "localizations": {
         "fr": {
@@ -167,36 +127,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Choisir…"
-          }
-        }
-      }
-    },
-    "Command %@ failed: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Échec de la commande %1$@ : %2$@"
-          }
-        }
-      }
-    },
-    "Command refused": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Commande refusée"
-          }
-        }
-      }
-    },
-    "Connection closed": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Connexion fermée"
           }
         }
       }
@@ -251,36 +181,6 @@
         }
       }
     },
-    "Gave up switching to %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bascule sur %@ abandonnée"
-          }
-        }
-      }
-    },
-    "GeForce NOW quit": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GeForce NOW fermé"
-          }
-        }
-      }
-    },
-    "GeForce NOW started": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "GeForce NOW lancé"
-          }
-        }
-      }
-    },
     "Home": {
       "localizations": {
         "fr": {
@@ -291,32 +191,12 @@
         }
       }
     },
-    "In game": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En jeu"
-          }
-        }
-      }
-    },
     "Input": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Entrée"
-          }
-        }
-      }
-    },
-    "Input switch skipped: television not paired": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bascule ignorée : téléviseur non appairé"
           }
         }
       }
@@ -341,26 +221,6 @@
         }
       }
     },
-    "Invalid address: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adresse invalide : %@"
-          }
-        }
-      }
-    },
-    "Key %@: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Touche %1$@ : %2$@"
-          }
-        }
-      }
-    },
     "MAC addresses": {
       "localizations": {
         "fr": {
@@ -371,32 +231,12 @@
         }
       }
     },
-    "MAC addresses: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Adresses MAC : %@"
-          }
-        }
-      }
-    },
     "Mute": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Muet"
-          }
-        }
-      }
-    },
-    "Navigation socket unavailable": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Socket de navigation indisponible"
           }
         }
       }
@@ -417,26 +257,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Aucun téléviseur LG trouvé sur le réseau."
-          }
-        }
-      }
-    },
-    "No MAC address found": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Aucune adresse MAC trouvée"
-          }
-        }
-      }
-    },
-    "No MAC address: cannot power on remotely": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Pas d'adresse MAC : allumage à distance impossible"
           }
         }
       }
@@ -541,16 +361,6 @@
         }
       }
     },
-    "Paired": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appairé"
-          }
-        }
-      }
-    },
     "Pairing": {
       "localizations": {
         "fr": {
@@ -561,82 +371,12 @@
         }
       }
     },
-    "Pairing failed: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appairage en échec : %@"
-          }
-        }
-      }
-    },
-    "Pairing manifest missing": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Manifeste d'appairage manquant"
-          }
-        }
-      }
-    },
-    "Pairing refused": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Appairage refusé"
-          }
-        }
-      }
-    },
-    "Pairing request sent: accept it on the television": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Demande d'appairage envoyée : accepter sur le téléviseur"
-          }
-        }
-      }
-    },
-    "Paused": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En pause"
-          }
-        }
-      }
-    },
     "Play / pause (space)": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Lecture / pause (espace)"
-          }
-        }
-      }
-    },
-    "Power off failed: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extinction en échec : %@"
-          }
-        }
-      }
-    },
-    "Power off skipped: television not paired": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Extinction ignorée : téléviseur non appairé"
           }
         }
       }
@@ -671,32 +411,12 @@
         }
       }
     },
-    "Restoring…": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Rétablissement en cours…"
-          }
-        }
-      }
-    },
     "Service": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Service"
-          }
-        }
-      }
-    },
-    "Service not installed": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Service non installé"
           }
         }
       }
@@ -731,72 +451,12 @@
         }
       }
     },
-    "Switched to %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Bascule sur %@ réussie"
-          }
-        }
-      }
-    },
     "Television": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "Téléviseur"
-          }
-        }
-      }
-    },
-    "Television not paired": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Téléviseur non appairé"
-          }
-        }
-      }
-    },
-    "Television removed": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Téléviseur retiré"
-          }
-        }
-      }
-    },
-    "Television selected: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Téléviseur choisi : %@"
-          }
-        }
-      }
-    },
-    "Television turned off": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Téléviseur éteint"
-          }
-        }
-      }
-    },
-    "Television unreachable: %@": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Téléviseur injoignable : %@"
           }
         }
       }
@@ -827,16 +487,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Le service n'est pas installé"
-          }
-        }
-      }
-    },
-    "The television is not responding": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Le téléviseur ne répond pas"
           }
         }
       }
@@ -907,46 +557,6 @@
           "stringUnit": {
             "state": "translated",
             "value": "Désinstaller"
-          }
-        }
-      }
-    },
-    "Waiting for GeForce NOW": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En attente de GeForce NOW"
-          }
-        }
-      }
-    },
-    "Waiting for approval": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "En attente d'autorisation"
-          }
-        }
-      }
-    },
-    "Wake-on-LAN failed": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Échec du Wake-on-LAN"
-          }
-        }
-      }
-    },
-    "Wake-on-LAN sent": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "Wake-on-LAN envoyé"
           }
         }
       }

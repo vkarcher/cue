@@ -1,4 +1,5 @@
 import Synchronization
+@testable import GameSession
 import Testing
 
 @Suite("Timeout")

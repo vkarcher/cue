@@ -1,3 +1,4 @@
+@testable import GameSession
 import Testing
 
 @Suite("Wake-on-LAN")

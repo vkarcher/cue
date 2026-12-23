@@ -1,3 +1,4 @@
+import GameSession
 import SwiftUI
 
 enum Destination: CaseIterable, Identifiable {
@@ -49,6 +50,7 @@ struct MainWindow: View {
             }
         }
         .frame(minWidth: 860, minHeight: 640)
+        .task { await television.browse() }
         // A regular app while the window is open, so it can take focus; back to the menu bar only when it closes.
         .onAppear {
             NSApplication.shared.setActivationPolicy(.regular)

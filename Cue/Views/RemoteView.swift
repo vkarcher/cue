@@ -1,3 +1,4 @@
+import GameSession
 import SwiftUI
 
 struct RemoteView: View {

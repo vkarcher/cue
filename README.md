@@ -56,7 +56,7 @@ The remote covers the inputs, a touchpad for navigation, playback and volume. Th
 
 Cue has two parts.
 
-- **The network service** (`CueNetworkService/main.swift`) is a launchd daemon that runs as root from inside the app bundle. Every 5 seconds it checks whether GeForce NOW is running, and while it is, keeps `awdl0` down. It saves your AirDrop setting in `/var/db/cue-network-service.state` and restores it when the session ends or the service stops. It logs to `/var/log/cue-network-service.log`.
+- **The network service** (`GameNetworkService/NetworkService.swift`) is a launchd daemon that runs as root from inside the app bundle. Every 5 seconds it checks whether GeForce NOW is running, and while it is, keeps `awdl0` down. It saves your AirDrop setting in `/var/db/cue-network-service.state` and restores it when the session ends or the service stops. It logs to `/var/log/cue-network-service.log`.
 - **The app** registers and removes the service through `SMAppService`, pauses it through `/Users/Shared/cue-network-service.disabled`, and talks to the television through the webOS SSAP API on port 3001 of the local network. When Cue is updated, it reloads the service on its next launch.
 
 The menu bar shows the state: a controller cross while waiting for GeForce NOW, the cross with a dot during a game, a dimmed cross when the service is paused or not installed.
@@ -74,7 +74,7 @@ xcodebuild test -project Cue.xcodeproj -scheme Cue -destination 'platform=macOS'
 scripts/install_locally.sh   # Release build, signed for development, installed in ~/Applications
 ```
 
-The tests compile `Shared/` directly and never launch the app, so running them does not touch the installed service. Signing uses the team set in the project: change `DEVELOPMENT_TEAM` to yours, since the network service only runs from an app signed by a team.
+The tests link the two libraries of `Package.swift` and never launch the app, so running them does not touch the installed service. Signing uses the team set in the project: change `DEVELOPMENT_TEAM` to yours, since the network service only runs from an app signed by a team.
 
 <details>
 <summary>Project layout</summary>
@@ -83,10 +83,11 @@ The project uses synchronized folders: a file added to a folder joins its target
 
 | Folder | Target | Contents |
 | --- | --- | --- |
-| `Cue/` | Cue | The menu bar app: `App/` entry point and window, `Views/`, `Models/`, `Television/` client, and `Resources/` (the Icon Composer app icon, the String Catalogs, the LG pairing manifest, the launchd definition that SMAppService registers) |
-| `CueNetworkService/` | CueNetworkService | The root network service, embedded in the app |
-| `Shared/` | all three | Logic free of interface and side effects: the SSAP messages, Wake-on-LAN, the session state, the touchpad gestures |
-| `CueTests/` | CueTests | Swift Testing suites for `Shared/` and the French translation |
+| `Cue/` | Cue | The menu bar app: `App/` entry point and window, `Views/`, and `Resources/` (the Icon Composer app icon, the String Catalogs, the launchd definition that SMAppService registers) |
+| `GameSession/` | package library | The television (discovery, pairing, commands, Wake-on-LAN), the GeForce NOW automation, the network service as an app sees it |
+| `GameNetworkService/` | package library | The root network service and the files it shares with the app |
+| `CueNetworkService/` | CueNetworkService | The network service's executable, embedded in the app |
+| `CueTests/` | CueTests | Swift Testing suites for the package and the French translation |
 | `scripts/` | | Local install, release, and the disk image background |
 | `docs/` | | README visuals, screenshots and the design decisions |
 
